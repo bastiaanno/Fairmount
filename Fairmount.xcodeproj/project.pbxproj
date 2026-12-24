@@ -18,7 +18,6 @@
 		3120F2440A1AAE660042B67C /* HTTPServer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3120F1270A1AA1400042B67C /* HTTPServer.cpp */; };
 		313F37A80A1D400A005C4D42 /* Overlay.m in Sources */ = {isa = PBXBuildFile; fileRef = 313F37A70A1D400A005C4D42 /* Overlay.m */; };
 		313F6FC80A5F6CF2003C414B /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 313F6FC70A5F6CF2003C414B /* IOKit.framework */; };
-		315DE8E611909DF500C41893 /* dsa_pub.pem in Resources */ = {isa = PBXBuildFile; fileRef = 315DE8E511909DF500C41893 /* dsa_pub.pem */; };
 		31809BDB0A20EFAE0033AE82 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 31809BDA0A20EFAE0033AE82 /* Credits.rtf */; };
 		31809C2C0A20F8E20033AE82 /* Help.html in Copy Help Files */ = {isa = PBXBuildFile; fileRef = 31809C220A20F89D0033AE82 /* Help.html */; };
 		31AE8F290A48A949001F92B4 /* fairmount.png in Copy Help Files */ = {isa = PBXBuildFile; fileRef = 31AE8F270A48A936001F92B4 /* fairmount.png */; };
@@ -78,7 +77,6 @@
 		313F37A60A1D400A005C4D42 /* Overlay.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Overlay.h; sourceTree = "<group>"; };
 		313F37A70A1D400A005C4D42 /* Overlay.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Overlay.m; sourceTree = "<group>"; };
 		313F6FC70A5F6CF2003C414B /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = /System/Library/Frameworks/IOKit.framework; sourceTree = "<absolute>"; };
-		315DE8E511909DF500C41893 /* dsa_pub.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = dsa_pub.pem; path = dsa_keys/dsa_pub.pem; sourceTree = "<group>"; };
 		31809BDA0A20EFAE0033AE82 /* Credits.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		31809C220A20F89D0033AE82 /* Help.html */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.html; path = Help.html; sourceTree = "<group>"; };
 		31A498130A0E7F2E00847D56 /* IFileAccess.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IFileAccess.h; sourceTree = "<group>"; };
@@ -176,7 +174,6 @@
 		31809C9A0A2115DA0033AE82 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				315DE8E511909DF500C41893 /* dsa_pub.pem */,
 				E2CA5F870A4876CF00ACAC60 /* fairmount.icns */,
 				31AE8F270A48A936001F92B4 /* fairmount.png */,
 				31D10D6C0A1A7F2B00B773AB /* MainMenu.nib */,
@@ -275,7 +272,6 @@
 				E25B36A20A1D971F0005E3CB /* fmprog4.png in Resources */,
 				31809BDB0A20EFAE0033AE82 /* Credits.rtf in Resources */,
 				E2CA5F880A4876CF00ACAC60 /* fairmount.icns in Resources */,
-				315DE8E611909DF500C41893 /* dsa_pub.pem in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -342,6 +338,7 @@
 					AppKit,
 				);
 				PRODUCT_NAME = Fairmount;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metakine.fairmount;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = NO;
 				WRAPPER_EXTENSION = app;
@@ -364,6 +361,7 @@
 					AppKit,
 				);
 				PRODUCT_NAME = Fairmount;
+				PRODUCT_BUNDLE_IDENTIFIER = com.metakine.fairmount;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = YES;
 				WRAPPER_EXTENSION = app;

@@ -24,7 +24,7 @@ std::vector<FMFileInfo> ListFiles(const char *videoTS)
     if (!videoTS) return files;
 
     std::string folder = videoTS;
-    int fln = folder.size();
+    int fln = (int)folder.size();
     if (fln == 0) return files;
     if (folder[fln - 1] != '/') folder += '/';
 

@@ -275,7 +275,7 @@ static BOOL ShouldTakeOver(DADiskRef disk)
     while(1)
     {
         byte buffer[1024];
-        int ret = read(fd, buffer, 1024);
+        ssize_t ret = read(fd, buffer, 1024);
         if (ret <= 0) break;
 
         [dataOutput appendBytes:buffer length:ret];
@@ -289,10 +289,10 @@ static BOOL ShouldTakeOver(DADiskRef disk)
 
     // find decrypted disk
     NSDictionary *dict;
-    dict = [NSPropertyListSerialization propertyListFromData:dataOutput
-                                            mutabilityOption:NSPropertyListImmutable
-                                                        format:nil
-                                            errorDescription:nil];
+    dict = [NSPropertyListSerialization propertyListWithData:dataOutput
+                                                    options:NSPropertyListImmutable
+                                                     format:nil
+                                                      error:nil];
     if (!dict) { LOG(@"NSPropertyListSerialization error."); goto error; }
 
     NSArray *entities;
@@ -453,6 +453,11 @@ error:
 //-------------------------------------------------------------------------
 - (void) awakeFromNib
 {
+    // the archived window predates the closable style mask; add it so the
+    // window gets a close button
+    NSWindow *mainWindow = [mTableView window];
+    [mainWindow setStyleMask:[mainWindow styleMask] | NSWindowStyleMaskClosable];
+
     NSArray *libPaths = [NSArray arrayWithObjects:
                              INSTALL_PATH,
                              [@"~/Library/Application Support/Fairmount/libdvdcss.2.dylib" stringByExpandingTildeInPath],
@@ -500,6 +505,12 @@ error:
 }
 
 //-------------------------------------------------------------------------
+- (BOOL)applicationShouldTerminateAfterLastWindowClosed:(NSApplication *)sender
+{
+    return YES;
+}
+
+//-------------------------------------------------------------------------
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)sender
 {
     while([mServers count] > 0)
@@ -536,7 +547,7 @@ error:
 
     LOG(@"(%s) disappeared!\n", DADiskGetBSDName(disk));
 
-    int c = [mServers count], i;
+    int c = (int)[mServers count], i;
     for (i = 0; i < c; i++)
     {
         DVDServer *server = [mServers objectAtIndex:i];
@@ -584,7 +595,7 @@ error:
 // NSTableDataSource protocol
 - (int)numberOfRowsInTableView:(NSTableView *)aTableView
 {
-    return [mServers count];
+    return (int)[mServers count];
 }
 
 //-------------------------------------------------------------------------
@@ -634,7 +645,7 @@ error:
     }
     else if ([identifier isEqual:@"icon"])
     {
-        [[NSWorkspace sharedWorkspace] openFile:[@"/Volumes/" stringByAppendingPathComponent:[server volumeName]]];
+        [[NSWorkspace sharedWorkspace] openURL:[NSURL fileURLWithPath:[@"/Volumes/" stringByAppendingPathComponent:[server volumeName]]]];
     }
     [mTableView reloadData];
 }

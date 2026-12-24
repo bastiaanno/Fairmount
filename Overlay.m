@@ -23,7 +23,7 @@
                                 IMG_SIZE, IMG_SIZE);
 
     if ((self = [super initWithContentRect:content
-                        styleMask:NSBorderlessWindowMask
+                        styleMask:NSWindowStyleMaskBorderless
                         backing:NSBackingStoreBuffered
                         defer:NO]))
     {

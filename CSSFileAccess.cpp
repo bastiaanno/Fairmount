@@ -55,7 +55,7 @@ static std::vector<VOBBoundary> findVobBounds(const std::vector<FMFileInfo> &fil
 {
     std::vector<VOBBoundary> vobBounds;
 
-    int c = fileList.size();
+    int c = (int)fileList.size();
     for (int i = 0; i < c; i++)
     {
         if (fileList[i].name.size() >= 12)
@@ -66,8 +66,8 @@ static std::vector<VOBBoundary> findVobBounds(const std::vector<FMFileInfo> &fil
                 &&  (s[11] == 'B') )
             {
                 VOBBoundary vb;
-                vb.start = fileList[i].start / DVDCSS_BLOCK_SIZE;
-                vb.end = vb.start + (fileList[i].size / DVDCSS_BLOCK_SIZE) - 1;
+                vb.start = (int)(fileList[i].start / DVDCSS_BLOCK_SIZE);
+                vb.end = vb.start + (int)(fileList[i].size / DVDCSS_BLOCK_SIZE) - 1;
                 vobBounds.push_back(vb);
             }
         }
@@ -98,7 +98,7 @@ static std::vector<SliceToRead> sliceRequest(int start, int length, std::vector<
     std::vector<SliceToRead> slices;
 
     int end = start + length - 1;
-    int c = vobBounds.size(), i;
+    int c = (int)vobBounds.size(), i;
 
     while(length > 0)
     {
@@ -237,7 +237,7 @@ byte * CSSFileAccess::lock(int64 start, int64 length)
     int64 blockLength =  blockEnd - blockStart + 1;
     int64 offset = start - blockStart * DVDCSS_BLOCK_SIZE;
 
-    int newLength = blockLength * DVDCSS_BLOCK_SIZE;
+    int newLength = (int)(blockLength * DVDCSS_BLOCK_SIZE);
 
     pthread_mutex_lock(&mMutex);
 
@@ -245,8 +245,8 @@ byte * CSSFileAccess::lock(int64 start, int64 length)
     mData = new byte[newLength];
     assert(mData);
 
-    std::vector<SliceToRead> slices = sliceRequest(blockStart, blockLength, mVOBBoundaries);
-    int c = slices.size(), i;
+    std::vector<SliceToRead> slices = sliceRequest((int)blockStart, (int)blockLength, mVOBBoundaries);
+    int c = (int)slices.size(), i;
 
 #if 0
     printf("sliceRequest %lld %lld\n", blockStart, blockLength);

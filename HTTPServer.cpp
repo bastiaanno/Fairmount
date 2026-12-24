@@ -58,13 +58,13 @@ static Method getMethod(byte *request)
 }
 
 //-------------------------------------------------------------------------
-static int sendRawToSocket(sw_socket *s, byte *src, int len)
+static int64 sendRawToSocket(sw_socket *s, byte *src, int64 len)
 {
-    int sent = 0;
+    int64 sent = 0;
 
     while(len > 0)
     {
-        int r = sw_send(s, src, len, 0);
+        ssize_t r = sw_send(s, src, (size_t)len, 0);
         if (r <= 0) return sent;
 
         sent += r;
@@ -78,7 +78,7 @@ static int sendRawToSocket(sw_socket *s, byte *src, int len)
 //-------------------------------------------------------------------------
 static int sendToSocket(sw_socket *s, const char *src)
 {
-    return sendRawToSocket(s, (byte*)src, strlen(src));
+    return (int)sendRawToSocket(s, (byte*)src, strlen(src));
 }
 
 //-------------------------------------------------------------------------
@@ -163,19 +163,19 @@ static int sendHead(sw_socket *s, const char *etag, int64 size, bool hasRange, i
     char contentField[1024], eTagField[1024];
     const char *answer;
 
-    sprintf(eTagField, "ETag: \"%s\"\r\n", etag);
+    snprintf(eTagField, sizeof(eTagField), "ETag: \"%s\"\r\n", etag);
 
     if (hasRange)
     {
         answer = "HTTP/1.1 206 Partial Content\r\n";
-        sprintf(contentField, "Content-Range: bytes %lld-%lld/%lld\r\nContent-Length: %lld\r\n",
+        snprintf(contentField, sizeof(contentField), "Content-Range: bytes %lld-%lld/%lld\r\nContent-Length: %lld\r\n",
                     rangeStart, rangeStart + rangeSize - 1,
                     size, rangeSize);
     }
     else
     {
         answer = "HTTP/1.1 200 OK\r\n";
-        sprintf(contentField, "Content-Length: %lld\r\n", size);
+        snprintf(contentField, sizeof(contentField), "Content-Length: %lld\r\n", size);
     }
 
     int err, len = 0;
@@ -195,12 +195,12 @@ static int getHeader(sw_socket *s, byte *dst, int maxlen)
     int count = 0;
     while(1)
     {
-        int r = sw_recv(s, dst, maxlen, 0);
+        ssize_t r = sw_recv(s, dst, (size_t)maxlen, 0);
         if (r <= 0) return count;
 
-        count += r;
+        count += (int)r;
         dst += r;
-        maxlen -= r;
+        maxlen -= (int)r;
 
 //      fprintf(stderr, "socket: %p bytes: %i\n", s, count);
 

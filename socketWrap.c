@@ -117,13 +117,13 @@ sw_socket * sw_accept(sw_socket *s)
 }
 
 //-------------------------------------------------------------------------
-int sw_send(sw_socket *s, const void *msg, int len, int flags) // return length sent
+ssize_t sw_send(sw_socket *s, const void *msg, size_t len, int flags) // return length sent
 {
     return send(s->s, msg, len, flags);
 }
 
 //-------------------------------------------------------------------------
-int sw_recv(sw_socket *s, void *buf, int len, int flags) // return length received
+ssize_t sw_recv(sw_socket *s, void *buf, size_t len, int flags) // return length received
 {
     return recv(s->s, buf, len, flags);
 }
