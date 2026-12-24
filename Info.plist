@@ -24,11 +24,8 @@
     <string>MKFM</string>
     <key>CFBundleVersion</key>
     <string>${APP_VERSION}</string>
-    <key>LSEnvironment</key>
-    <dict>
-        <key>MinimumSystemVersion</key>
-        <string>10.6.0</string>
-    </dict>
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0</string>
     <key>LSMultipleInstancesProhibited</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
@@ -37,11 +34,5 @@
     <string>MainMenu</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
-    <key>SUEnableSystemProfiling</key>
-    <true/>
-    <key>SUFeedURL</key>
-    <string>http://www.example.com/sparkle/fairmount/checkupdate.php</string>
-    <key>SUPublicDSAKeyFile</key>
-    <string>dsa_pub.pem</string>
 </dict>
 </plist>

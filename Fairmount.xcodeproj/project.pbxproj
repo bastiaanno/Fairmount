@@ -19,8 +19,6 @@
 		313F37A80A1D400A005C4D42 /* Overlay.m in Sources */ = {isa = PBXBuildFile; fileRef = 313F37A70A1D400A005C4D42 /* Overlay.m */; };
 		313F6FC80A5F6CF2003C414B /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 313F6FC70A5F6CF2003C414B /* IOKit.framework */; };
 		315DE8E611909DF500C41893 /* dsa_pub.pem in Resources */ = {isa = PBXBuildFile; fileRef = 315DE8E511909DF500C41893 /* dsa_pub.pem */; };
-		315DE8FD11909F1900C41893 /* Sparkle.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 315DE8FC11909F1900C41893 /* Sparkle.framework */; };
-		315DE90211909F3700C41893 /* Sparkle.framework in Copy Private Frameworks */ = {isa = PBXBuildFile; fileRef = 315DE8FC11909F1900C41893 /* Sparkle.framework */; };
 		31809BDB0A20EFAE0033AE82 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 31809BDA0A20EFAE0033AE82 /* Credits.rtf */; };
 		31809C2C0A20F8E20033AE82 /* Help.html in Copy Help Files */ = {isa = PBXBuildFile; fileRef = 31809C220A20F89D0033AE82 /* Help.html */; };
 		31AE8F290A48A949001F92B4 /* fairmount.png in Copy Help Files */ = {isa = PBXBuildFile; fileRef = 31AE8F270A48A936001F92B4 /* fairmount.png */; };
@@ -46,17 +44,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		315DE90611909F4300C41893 /* Copy Private Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				315DE90211909F3700C41893 /* Sparkle.framework in Copy Private Frameworks */,
-			);
-			name = "Copy Private Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		31809C280A20F8CA0033AE82 /* Copy Help Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -92,7 +79,6 @@
 		313F37A70A1D400A005C4D42 /* Overlay.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Overlay.m; sourceTree = "<group>"; };
 		313F6FC70A5F6CF2003C414B /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = /System/Library/Frameworks/IOKit.framework; sourceTree = "<absolute>"; };
 		315DE8E511909DF500C41893 /* dsa_pub.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = dsa_pub.pem; path = dsa_keys/dsa_pub.pem; sourceTree = "<group>"; };
-		315DE8FC11909F1900C41893 /* Sparkle.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Sparkle.framework; path = Sparkle/Sparkle.framework; sourceTree = SOURCE_ROOT; };
 		31809BDA0A20EFAE0033AE82 /* Credits.rtf */ = {isa = PBXFileReference; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		31809C220A20F89D0033AE82 /* Help.html */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.html; path = Help.html; sourceTree = "<group>"; };
 		31A498130A0E7F2E00847D56 /* IFileAccess.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IFileAccess.h; sourceTree = "<group>"; };
@@ -136,7 +122,6 @@
 				31D10D5F0A1A7F0C00B773AB /* Cocoa.framework in Frameworks */,
 				31D10D840A1A81B900B773AB /* DiskArbitration.framework in Frameworks */,
 				313F6FC80A5F6CF2003C414B /* IOKit.framework in Frameworks */,
-				315DE8FD11909F1900C41893 /* Sparkle.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -220,7 +205,6 @@
 		31809C9B0A2115EB0033AE82 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				315DE8FC11909F1900C41893 /* Sparkle.framework */,
 				313F6FC70A5F6CF2003C414B /* IOKit.framework */,
 				31D10D830A1A81B900B773AB /* DiskArbitration.framework */,
 				31D10D5E0A1A7F0C00B773AB /* Cocoa.framework */,
@@ -236,7 +220,6 @@
 			buildConfigurationList = 31D10D420A1A7E9D00B773AB /* Build configuration list for PBXNativeTarget "Fairmount" */;
 			buildPhases = (
 				31D10D3B0A1A7E9B00B773AB /* Resources */,
-				315DE90611909F4300C41893 /* Copy Private Frameworks */,
 				31809C280A20F8CA0033AE82 /* Copy Help Files */,
 				31D10D3C0A1A7E9B00B773AB /* Sources */,
 				31D10D3D0A1A7E9B00B773AB /* Frameworks */,
@@ -322,20 +305,22 @@
 		1DEB928A08733DD80010E9CD /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				SDKROOT = macosx10.6;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
 		1DEB928B08733DD80010E9CD /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
+				ALWAYS_SEARCH_USER_PATHS = NO;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				SDKROOT = macosx10.6;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				SDKROOT = macosx;
 			};
 			name = Release;
 		};
@@ -344,16 +329,10 @@
 			buildSettings = {
 				APP_VERSION = 1.1.3;
 				COPY_PHASE_STRIP = NO;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1)",
-				);
-				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/Sparkle\"";
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = DEBUG;
-				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Applications";
 				OTHER_LDFLAGS = (
@@ -363,11 +342,9 @@
 					AppKit,
 				);
 				PRODUCT_NAME = Fairmount;
-				RUN_CLANG_STATIC_ANALYZER = YES;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = NO;
 				WRAPPER_EXTENSION = app;
-				ZERO_LINK = NO;
 			};
 			name = Debug;
 		};
@@ -375,16 +352,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APP_VERSION = 1.1.3;
-				ARCHS = "$(ARCHS_STANDARD_32_64_BIT)";
 				COPY_PHASE_STRIP = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1)",
-				);
-				FRAMEWORK_SEARCH_PATHS_QUOTED_FOR_TARGET_1 = "\"$(SRCROOT)/Sparkle\"";
 				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
 				GCC_OPTIMIZATION_LEVEL = 2;
-				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
 				INFOPLIST_FILE = Info.plist;
 				INSTALL_PATH = "$(HOME)/Applications";
 				OTHER_LDFLAGS = (
@@ -394,11 +364,9 @@
 					AppKit,
 				);
 				PRODUCT_NAME = Fairmount;
-				RUN_CLANG_STATIC_ANALYZER = YES;
 				SDKROOT = macosx;
 				STRIP_INSTALLED_PRODUCT = YES;
 				WRAPPER_EXTENSION = app;
-				ZERO_LINK = NO;
 			};
 			name = Release;
 		};
